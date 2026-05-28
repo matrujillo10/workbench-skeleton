@@ -1,0 +1,2 @@
+{"src": "example-kg-basics", "kind": "related-to", "dst": "example-welcome", "created": "2026-05-28", "note": "both are getting-started example nodes — delete them once you've added your own"}
+{"src": "example-viz-demo", "kind": "visualizes", "dst": "example-kg-basics", "created": "2026-05-28", "note": "demo visualization of the node/edge model described in the concept"}

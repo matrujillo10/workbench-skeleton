@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# pre-commit: scan ALL staged files for PII/secrets (scan_secrets skips binaries).
+set -euo pipefail
+
+WORKBENCH=$(git rev-parse --show-toplevel)
+cd "$WORKBENCH"
+
+# Every staged file (added/copied/modified). Scope is whole tree, not just
+# knowledge/+public/ — a leaked key in CLAUDE.md or a skill must also block.
+mapfile -t TARGETS < <(git diff --cached --name-only --diff-filter=ACM || true)
+
+if [ "${#TARGETS[@]}" -eq 0 ]; then
+  exit 0
+fi
+
+echo "pre-commit: scanning ${#TARGETS[@]} staged file(s)"
+exec uv run python scripts/scan_secrets.py "${TARGETS[@]}"

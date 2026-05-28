@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/png" href="../assets/favicon.png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<title>PhD Workbench — Knowledge Graph</title>
+<link rel="stylesheet" href="viewer.css" />
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<!-- Local-only: serve.py writes this with window.WORKBENCH_ROOT so the
+     "Open in editor" link resolves to an absolute path. Absent on static
+     deploys (404 is harmless) — the editor link is then hidden. -->
+<script src=".workbench-root.js"></script>
+</head>
+<body>
+<aside id="sidebar-left">
+  <h1><img class="kg-logo" src="../assets/favicon.png" alt="" />KG</h1>
+  <input id="search" type="search" placeholder="search title / tag / id…" />
+  <div id="filters">
+    <details open><summary>Node type</summary><div id="type-filters"></div></details>
+    <details><summary>Visibility</summary><div id="vis-filters"></div></details>
+  </div>
+  <div id="stats"></div>
+</aside>
+
+<main id="canvas"></main>
+
+<aside id="sidebar-right" class="collapsed">
+  <button id="close-right" title="close">×</button>
+  <div id="preview"></div>
+</aside>
+
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

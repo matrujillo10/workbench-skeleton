@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Interactive Viewer Demo</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #0f1115; color: #e6e6e6; padding: 1.5rem;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  p.lead { color: #9aa4b2; margin: 0 0 1rem; }
+  figure { margin: 0; }
+  svg { width: 100%; height: auto; display: block; }
+  .node circle { fill: #1b2030; stroke: #3a86ff; stroke-width: 1.2; transition: all .2s; cursor: pointer; }
+  .node text { fill: #e6e6e6; font-size: 5px; text-anchor: middle; pointer-events: none; }
+  .node.dim circle { opacity: .25; }
+  .node.dim text { opacity: .25; }
+  .node.active circle { fill: #3a86ff; stroke: #8ab4ff; r: 13; }
+  .edge { stroke: #50607a; stroke-width: .8; transition: opacity .2s; }
+  .edge.dim { opacity: .12; }
+  .edge-label { fill: #7f8da3; font-size: 3.4px; text-anchor: middle; pointer-events: none; }
+  .edge-label.dim { opacity: .1; }
+  .hint { margin-top: 1rem; color: #9aa4b2; font-size: .9rem; }
+  code { background: #1b2030; padding: .1em .35em; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Interactive Viewer Demo</h1>
+  <p class="lead">A <code>visualization</code> node is just a self-contained HTML file. Click a node to trace its edges.</p>
+  <figure>
+    <svg viewBox="0 0 160 110" role="img" aria-label="Three example nodes connected by edges">
+      <g id="edges"></g>
+      <g id="nodes"></g>
+    </svg>
+  </figure>
+  <p class="hint">This whole page lives in one HTML file under <code>knowledge/visualizations/</code>. Your own <code>/visualize &lt;concept&gt;</code> explainers render here too.</p>
+</div>
+<script>
+  const N = [
+    { id: "welcome",  x: 30,  y: 30, label: "Welcome" },
+    { id: "kg",       x: 110, y: 25, label: "KG basics" },
+    { id: "demo",     x: 80,  y: 85, label: "This demo" },
+  ];
+  const E = [
+    { s: "kg",   t: "welcome", k: "related-to" },
+    { s: "demo", t: "kg",      k: "visualizes" },
+  ];
+  const byId = Object.fromEntries(N.map(n => [n.id, n]));
+  const eg = document.getElementById("edges");
+  const ng = document.getElementById("nodes");
+
+  E.forEach((e, i) => {
+    const a = byId[e.s], b = byId[e.t];
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
+    line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
+    line.setAttribute("class", "edge"); line.dataset.s = e.s; line.dataset.t = e.t;
+    eg.appendChild(line);
+    const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    lbl.setAttribute("x", (a.x + b.x) / 2); lbl.setAttribute("y", (a.y + b.y) / 2 - 2);
+    lbl.setAttribute("class", "edge-label"); lbl.dataset.s = e.s; lbl.dataset.t = e.t;
+    lbl.textContent = e.k; eg.appendChild(lbl);
+  });
+
+  N.forEach(n => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "node"); g.dataset.id = n.id;
+    g.setAttribute("transform", `translate(${n.x},${n.y})`);
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("r", 11);
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("dy", "1.6"); t.textContent = n.label;
+    g.append(c, t); ng.appendChild(g);
+    g.addEventListener("click", () => select(n.id));
+  });
+
+  let active = null;
+  function select(id) {
+    active = active === id ? null : id;
+    const nodes = [...document.querySelectorAll(".node")];
+    const edges = [...document.querySelectorAll(".edge, .edge-label")];
+    if (!active) {
+      nodes.forEach(n => n.classList.remove("dim", "active"));
+      edges.forEach(e => e.classList.remove("dim"));
+      return;
+    }
+    const linked = new Set([active]);
+    E.forEach(e => { if (e.s === active) linked.add(e.t); if (e.t === active) linked.add(e.s); });
+    nodes.forEach(n => {
+      n.classList.toggle("active", n.dataset.id === active);
+      n.classList.toggle("dim", !linked.has(n.dataset.id));
+    });
+    edges.forEach(e => {
+      const on = e.dataset.s === active || e.dataset.t === active;
+      e.classList.toggle("dim", !on);
+    });
+  }
+</script>
+</body>
+</html>

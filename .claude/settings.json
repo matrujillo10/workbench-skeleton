@@ -1,0 +1,56 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv *)",
+      "Bash(python scripts/*)",
+      "Bash(python -m scripts.*)",
+      "Bash(./scripts/*.sh)",
+      "Bash(rg *)",
+      "Bash(jq *)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(open knowledge/*)",
+      "Bash(open public/*)",
+      "Bash(open http://localhost:5500*)",
+      "Bash(mkdir -p *)",
+      "Bash(cp -R *)",
+      "Bash(ls *)",
+      "Bash(cat knowledge/nodes.jsonl)",
+      "Bash(cat knowledge/edges.jsonl)",
+      "WebFetch(domain:arxiv.org)",
+      "WebFetch(domain:export.arxiv.org)",
+      "WebFetch(domain:api.semanticscholar.org)",
+      "WebFetch(domain:www.semanticscholar.org)",
+      "WebFetch(domain:openreview.net)",
+      "WebFetch(domain:api.openreview.net)",
+      "WebFetch(domain:pubmed.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:eutils.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:www.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:www.biorxiv.org)",
+      "WebFetch(domain:biorxiv.org)",
+      "WebFetch(domain:doi.org)",
+      "WebFetch(domain:dx.doi.org)"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(git push --force*)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ]
+  },
+  "_hooks_disabled_until_phase_post_mvp": {
+    "Stop": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/capture_insight.py"
+          }
+        ]
+      }
+    ]
+  }
+}

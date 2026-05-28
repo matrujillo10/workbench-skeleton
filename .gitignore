@@ -1,0 +1,53 @@
+# Nested project repos — each project has its own .git
+projects/*/
+# …but keep the scaffold template in the workbench repo
+!projects/_template/
+
+# PDF cache (paper full-texts) — not for publishing
+knowledge/papers/_pdfs/
+
+# User inbox (paywalled PDFs + scratch notes) — explicitly private
+inbox/
+
+# Podcast audio — regenerated deterministically from the committed
+# knowledge/podcasts/<slug>.script.md + <slug>.manifest.json (those stay tracked)
+knowledge/assets/podcast-*.mp3
+
+# Secrets — local only, NEVER committed. scripts/tts.py auto-loads a
+# repo-root .env if present (real environment variables take precedence).
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# uv.lock IS committed — pins the workbench env (Reproducibility principle §8)
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Generated public site can be committed if user wants gh-pages,
+# but keep build artifacts out:
+public/.build_cache/
+
+# QA screenshots (chrome-devtools MCP visual QA per /visualize rule 12)
+.qa/
+
+# Project-local Claude Code settings (per-user permissions/overrides)
+.claude/settings.local.json
+
+# Local viewer root marker (written by scripts/serve.py for the
+# "Open in editor" link) — machine-specific absolute path, never committed.
+knowledge/viewer/.workbench-root.js

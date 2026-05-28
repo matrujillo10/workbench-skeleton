@@ -1,0 +1,20 @@
+# Copy this to public/profile.yaml and fill in. NEVER commit secrets here.
+# The scan_secrets pre-commit hook will read public_emails and treat them as allowlisted
+# (so your published contact email won't trigger the "email leak" rule).
+
+name: "Your Name"
+tagline: "PhD candidate, <field> · <institution>"
+about: |
+  Two short sentences about you and what you research. Public. No PII you don't
+  want indexed by search engines.
+
+links:
+  - { label: "GitHub", url: "https://github.com/<you>" }
+  - { label: "Scholar", url: "https://scholar.google.com/citations?user=<id>" }
+  - { label: "Twitter", url: "https://twitter.com/<you>" }
+  - { label: "Email",   url: "mailto:you@example.com" }
+
+# Emails that are intentionally published (e.g. mailto contact). The secrets
+# scanner will not flag these as PII leaks.
+public_emails:
+  - "you@example.com"
