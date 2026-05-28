@@ -7,23 +7,55 @@ Single home for a PhD: chat, research, projects, visualizations, knowledge graph
 > delete the `example-*` nodes once you've added your own. Default-private: your
 > knowledge graph stays local until you choose to publish it.
 
-## Quick Start
+## Getting started
 
+### Prerequisites
+- [`uv`](https://docs.astral.sh/uv/) and Python ≥ 3.11
+- [Claude Code](https://claude.com/claude-code) — the `/research`, `/visualize`, `/kg-add` … workflows are Claude Code skills
+- Optional: Node / `npx` (chrome-devtools MCP for visualization QA), an OpenAI key (podcast TTS)
+
+### 1. Create your own from this template
+Click **"Use this template"** at the top of the repo, or use the CLI:
 ```bash
-# one-time
-uv sync
-git config core.hooksPath .githooks   # PII/secret scan on every commit
-
-# day-to-day in Claude Code
-/serve            # live-reload viewer at http://localhost:5500/viewer/viewer.html
-/research <topic> # source-verified literature search
-/visualize <concept>
-/new-project <name>
-/kg-search <query>
-/kg-validate      # structural + deterministic API ref check
-/debate           # 5-persona round-table
-/kg-publish       # build public/ static site
+gh repo create <you>/my-workbench --template matrujillo10/workbench-skeleton --private --clone
+cd my-workbench
 ```
+
+### 2. One-time setup
+```bash
+uv sync                                # install pinned deps
+git config core.hooksPath .githooks    # PII/secret scan on every commit
+```
+
+### 3. See it run
+```bash
+uv run python scripts/serve.py         # or `/serve` in Claude Code
+# open http://localhost:5500/viewer/viewer.html
+```
+The viewer renders a tiny demo graph. Click a node to read its body and the
+interactive demo visualization.
+
+### 4. Make it yours
+Open the repo in Claude Code and drive it with the skills:
+```
+/research <topic>      # source-verified literature search → KG node
+/visualize <concept>   # interactive explainer
+/new-project <name>    # reproducible experiment scaffold
+/kg-add  /kg-link  /kg-search  /kg-validate  /debate
+```
+Prefer the CLI? `uv run python scripts/kg.py add|link|search|validate …`.
+
+Once you've added your own nodes, delete the demo: remove the three `example-*`
+rows from `knowledge/nodes.jsonl` and `knowledge/edges.jsonl`, plus their
+`knowledge/**/_example-*` body files.
+
+### 5. Publish a public page (optional)
+Copy `public/profile.example.yaml` → `public/profile.yaml`, fill it in, mark
+nodes `"visibility":"public"`, then run `/kg-publish`. Details under
+[Publishing](#publishing).
+
+### 6. Podcast audio (optional)
+`cp .env.example .env` and add a restricted `OPENAI_API_KEY`, then `/podcast <concept>`.
 
 ## What lives where
 
